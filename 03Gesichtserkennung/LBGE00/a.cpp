@@ -5,6 +5,7 @@
     Programm: 1 Argument = Videopfad. Frames mit cv::VideoCapture laden, in Fenster abspielen, annähernd echtzeitkorrekt (Wartezeit pro Frame). Beliebige Taste bricht ab.
 
 - AI USAGE: Claude Sonnet 5.5
+  -[AI-0]: TODO Statement, Header creation 
 
 - SOURCES:
   -[0] https://docs.opencv.org/3.4.20/d8/dfe/classcv_1_1VideoCapture.html
@@ -31,11 +32,6 @@ int main(const int argc, const char * const argv[])
   std::string pathToFile = argv[1];
   cv::Mat frame;
   cv::VideoCapture cap;
-
-  // [1] [1.1] possible params. used fps and and framcount to get the duration.
-  auto fps = cap.get(CAP_PROP_FPS);
-  auto frameCount = cap.get(CAP_PROP_FRAME_COUNT);
-  duration = (frameCount / fps);
   cap.open(pathToFile); // open file
   
   // check if open was success
@@ -44,19 +40,24 @@ int main(const int argc, const char * const argv[])
     return 2;
   }
 
+  // [1] [1.1] possible params. used fps and and framcount to get the duration.
+  auto fps = cap.get(cv::CAP_PROP_FPS);
+  auto frameCount = cap.get(cv::CAP_PROP_FRAME_COUNT);
+  std::size_t delayInMilliseconds = 1000 / fps;
+
   for (;;){
       // wait for a new frame from camera and store it into 'frame'
       cap.read(frame);
 
       // check if we succeeded
       if (frame.empty()) {
-        cerr << "ERROR! blank frame grabbed\n";
+        std::cerr << "Warning: blank frame grabbed\n";
         break;
       }  
 
       // show live and wait for a key with timeout long enough to show images
-      imshow("Live", frame);
-      if (waitKey() >= 0){ // todo: get the 
+      cv::imshow("Live", frame);
+      if (cv::waitKey(delayInMilliseconds) >= 0){
         break;
       }  
   }
