@@ -1,4 +1,3 @@
-# simple recursive build, all .cpp under this folder -> main.exe
 CXX      := g++
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -g
 

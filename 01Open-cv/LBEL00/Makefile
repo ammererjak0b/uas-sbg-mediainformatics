@@ -3,14 +3,12 @@ CXX ?= g++
 CXXFLAGS += -c -Wall `pkg-config --cflags opencv4`
 LDFLAGS += `pkg-config --libs opencv4`
 
-LAB = #EL
-NUM = #00
-
-#The task is only relevant for the Code::Blocks targets Debug and Release.
-#Change it if you want to build and debug/run a different task within Code::Blocks.
-TASK = a b c
+LAB =
+NUM =
+TASK = a
 
 SRC = $(wildcard *.cpp)
+HDR = $(wildcard *.hpp)
 EXE = $(addprefix $(LAB)$(NUM), $(SRC:.cpp=.exe))
 
 all: $(EXE)
@@ -23,7 +21,7 @@ Release: $(LAB)$(NUM)$(TASK).exe
 $(LAB)$(NUM)%.exe: %.o
 	$(CXX) $< -o $@ $(LDFLAGS)
 
-%.o: %.cpp
+%.o: %.cpp $(HDR)
 	$(CXX) $< -o $@ $(CXXFLAGS)
 
 clean:
