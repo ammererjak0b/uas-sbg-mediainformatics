@@ -5,7 +5,8 @@
     Erweitere a): 123x123 px rot umrahmtes Rechteck in die Mitte jedes Frames. Zweites Rechteck darin: im ersten Frame gleich groß, im letzten Frame minimal klein, dazwischen gleichmäßig schrumpfend.
 
 - AI USAGE: Claude Sonnet 5.5
-
+  -[AI-0]: TODO Statement, Header creation 
+  
 - SOURCES:
   -[0]: LB01 Open CV for rectangles
 

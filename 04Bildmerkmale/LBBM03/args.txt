@@ -1,0 +1,1 @@
+../assets/Bilder_BM03_04a/left.jpg ../assets/Bilder_BM03_04a/right.jpg
