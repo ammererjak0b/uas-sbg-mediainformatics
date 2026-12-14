@@ -42,7 +42,13 @@ int main(const int argc, const char * const argv[])
   //[4] used code snippet from this source. 
   // this is needed cause getRotation only takes point2f not point
   const cv::Point2f center(image.cols / 2.0f, image.rows / 2.0f); // [6]
-  const cv::Mat transformation = cv::getRotationMatrix2D(center, 30, 3.0); // degrees (counter-clockwise), scale factor (zoom in 3x)
+
+  // degrees (counter-clockwise), scale factor (zoom in 3x) 
+  // (I messed up. in the original abgabe which i submitted:
+  // now with 3 the whole picture is lenght * 3 and the width * 3 so the picture is 9times the size.
+  // Thats why we need to use sqrt(3))
+  const double scaleFactor = std::sqrt(3.0);
+  const cv::Mat transformation = cv::getRotationMatrix2D(center, 30, scaleFactor);
   
   cv::Mat warpedImage;
   cv::warpAffine(image, warpedImage, transformation, image.size()); // same size as original [6,8]
