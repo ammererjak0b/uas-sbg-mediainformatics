@@ -9,7 +9,7 @@
 - AI USAGE: Claude Sonnet 5.5
   -[AI-0]: TODO Statement, Header creation
   -[AI-1]: 
-    - cv::SIFT::create() returns a cv::Ptr<cv::SIFT> which seemed weird to me. 
+    - cv::SIFT::create() returns a cv::Ptr<cv::SIFT> which seemed weird to me. (shared pointer, macht garbage collection für mich)
       Discussed this with Claude, because I could not figure out the reason why its a pointr to a class.
       Claude said, this class was abstract, which I could verify after looking at the doc. of a newer version [3] 
       like C# Interface, except it can also contain method code (like here the detect() which is inherited by Feature2d)

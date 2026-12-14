@@ -7,7 +7,7 @@
 - AI USAGE: Claude Sonnet 5.5
   -[AI-0]: TODO Statement, Header creation 
   -[AI-1]: Code to measure the speed (@jakob see in documentation). This code is not in the final "abgabe" because it was for debugging and testing the diffrent params.
-           It was made with: std::chrono::steady_clock wrapped around the function. This approach was inspired by Leon Angerer
+           It was made with: std::chrono::steady_clock wrapped around the funct<ion. This approach was inspired by Leon Angerer
 
 - SOURCES:
   - [0]: https://docs.opencv.org/3.4.20/d1/de5/classcv_1_1CascadeClassifier.html#aaf8181cb63968136476ec4204ffca498 Detect Mutli Scale
@@ -90,9 +90,10 @@ void detectAndDisplay(cv::Mat frame, cv::CascadeClassifier &faceCascade, const c
     //-- Detect faces
     std::vector<cv::Rect> faces;   
 
-    // [1] now here is where we improve the face detection algorithm 
+    // [1] now here is where we improve the face detection algorithm     
     // i choose those params based on visual expirience and on the comments on the thread linked above under [1]
-    const double scaleFactor = 1.11; // choose this because it should be faster then the default value
+    // - Erkennung wesentlich schlechter als a)
+    const double scaleFactor = 1.3; // choose this because it should be faster then the default value 
     const int minNeighbors = 3; // je kleiner desto mehr FP weil mehr treffer sind.
     const cv::Size minSize = cv::Size(75,75); 
 

@@ -51,6 +51,7 @@ int main(const int argc, const char * const argv[])
   const cv::Mat transformation = cv::getRotationMatrix2D(center, 30, scaleFactor);
   
   cv::Mat warpedImage;
+  // applies affine koordinaten transformation auf bild
   cv::warpAffine(image, warpedImage, transformation, image.size()); // same size as original [6,8]
 
   std::vector<cv::KeyPoint> keypoints, keypointsWarped;
@@ -70,7 +71,7 @@ int main(const int argc, const char * const argv[])
   const int k = 2;
   matcher.knnMatch(descriptors, descriptorsWarped, candidates, k);
 
-  const double ratio = 0.8; // 80% ratio from angabe
+  const double ratio = 0.8; // 80% ratio from angabe (muss um 20% besser sein als der zweite)
 
   // [AI-1]: I did not really know how to continue from there which is why I asked AI on how to create the matches vector needed for drawMatches
   // .push_back appends one element at the end of a std::vector and makes the vector one longer.

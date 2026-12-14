@@ -27,7 +27,7 @@
 int main(const int argc, const char * const argv[])
 {
   if(argc != 3){
-    std::cerr << "usage: inputImage> <outputImage" << std::endl;
+    std::cerr << "usage: <inputImage> <outputImage>" << std::endl;
     return 1;
   }
 

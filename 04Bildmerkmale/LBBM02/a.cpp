@@ -50,6 +50,7 @@ int main(const int argc, const char * const argv[])
   const cv::Mat transformation = cv::getRotationMatrix2D(center, 30, scaleFactor);
   
   cv::Mat warpedImage;
+  // applies affine koordinaten transformation auf bild
   cv::warpAffine(image, warpedImage, transformation, image.size()); // same size as original [6,8]
 
   std::vector<cv::KeyPoint> keypoints, keypointsWarped;

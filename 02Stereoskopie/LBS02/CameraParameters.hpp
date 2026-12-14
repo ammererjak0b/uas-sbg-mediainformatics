@@ -15,16 +15,14 @@
     AI-USAGE: Claude Sonnet 5.5
         - [AI-0]: Asked about a workaround for the original .cpp to be not made into a exe without touching the template makefile. Claude recommended this approach. 
                   Which I found out is not that good cause it increases compile time according to this: [1]
-                  But in this case only tasks a), b), c) are using this header file and i take that increased compile time for the convinience of reusing the code easily with the same Makefile. 
-        
-        - [AI-1]: Discussed with Claude
+                  But in this case only tasks a), b), c) are using this header file and i take that increased compile time for the convinience of reusing the code easily with the same Makefile.         
     */
 
 // this class combines both matrices (extrinsic and intrinsic) of both yaml files. 
 class CameraParameters {
 public:
     // intrinsics.yml
-    cv::Mat intrinsicCameraMatrixLeft; // M1: 3x3, focal length + principal point, left camera
+    cv::Mat intrinsicCameraMatrixLeft; // M1: 3x3, focal length (brennweite) + principal point, left camera
     cv::Mat intrinsicDistortionLeft; // D1: 1x12, lens distortion left
     cv::Mat intrinsicCameraMatrixRight; // M2 
     cv::Mat intrinsicDistortionRight; // D2
@@ -32,11 +30,11 @@ public:
     // extrinsics.yml
     cv::Mat extrinsicRotation; // R: 3x3, rotation right camera to left camera
     cv::Mat extrinsicTranslation; // T: 3x1, shift right camera to left camera
-    cv::Mat extrinsicRectifyLeft; // R1: 3x3, rotation to make image planes coplanar, left
+    cv::Mat extrinsicRectifyLeft; // R1: 3x3, rotation to make image planes (bildebenen) coplanar (in der selben ebene), left
     cv::Mat extrinsicRectifyRight; // R2
     cv::Mat extrinsicProjectionLeft; // P1: 3x4, new camera matrix after rectification, left
     cv::Mat extrinsicProjectionRight; // P2
-    cv::Mat extrinsicDisparityToDepth; // Q: 4x4, disparity to 3-D point (needed in task c)
+    cv::Mat extrinsicDisparityToDepth; // Q: 4x4, disparity to 3-D point (needed in task c) // turns a pixel plus the disparity into a 3dPoint
 
     // reads both yml files into this object, returns false if one cannot be opened
     bool ReadCameraParameters(const std::string intrinsicsPath, const std::string extrinsicsPath)

@@ -73,12 +73,14 @@ int main(const int argc, const char * const argv[])
     );
 
     // [1] creates search Table per camera called map. foreach px in the finished picture there is now a verweis to the px position in the original picture (x, y)... [AI-2] more in docs
-    cv::Mat mapLeft1, mapLeft2, mapRight1, mapRight2; // map1 = x values, map2 = y values
+    cv::Mat mapLeft1, mapLeft2, mapRight1, mapRight2; // map1 = x values, map2 = y values (where each pixel comes from)
     cv::initUndistortRectifyMap(parameters.intrinsicCameraMatrixLeft, parameters.intrinsicDistortionLeft, rectifyLeft, projectionLeft, left.size(), CV_32FC1, mapLeft1, mapLeft2);
     cv::initUndistortRectifyMap(parameters.intrinsicCameraMatrixRight, parameters.intrinsicDistortionRight, rectifyRight, projectionRight, right.size(), CV_32FC1, mapRight1, mapRight2);
 
     // [2] remap applies the search table map from aboce to the image
     cv::Mat leftRectified, rightRectified;
+
+    // transforms source image to destination image
     cv::remap(left, leftRectified, mapLeft1, mapLeft2, cv::INTER_LINEAR); //  [3] bilinear interpolation type provided by Leon Angerer
     cv::remap(right, rightRectified, mapRight1, mapRight2, cv::INTER_LINEAR);
 

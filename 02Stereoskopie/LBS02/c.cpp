@@ -77,20 +77,22 @@ int main(const int argc, const char * const argv[])
     );
 
     // [1] creates search Table per camera called map. foreach px in the finished picture there is now a verweis to the px position in the original picture (x, y)... [AI-2] more in docs
-    cv::Mat mapLeft1, mapLeft2, mapRight1, mapRight2; // map1 = x values, map2 = y values
+    cv::Mat mapLeft1, mapLeft2, mapRight1, mapRight2; // map1 = x values, map2 = y values (where each pixel comes from)
     cv::initUndistortRectifyMap(parameters.intrinsicCameraMatrixLeft, parameters.intrinsicDistortionLeft, rectifyLeft, projectionLeft, left.size(), CV_32FC1, mapLeft1, mapLeft2);
     cv::initUndistortRectifyMap(parameters.intrinsicCameraMatrixRight, parameters.intrinsicDistortionRight, rectifyRight, projectionRight, right.size(), CV_32FC1, mapRight1, mapRight2);
 
     // [2] remap applies the search table map from aboce to the image
     cv::Mat leftRectified, rightRectified;
+
+    // transforms source image to destination image
     cv::remap(left, leftRectified, mapLeft1, mapLeft2, cv::INTER_LINEAR); //  [3] bilinear interpolation type provided by Leon Angerer
     cv::remap(right, rightRectified, mapRight1, mapRight2, cv::INTER_LINEAR);
 
-    const int minDisp = 0; // standard is 0, only not 0 if rectification shifted images
+    const int minDisp = 0; // standard is 0
     const int numDisp = 64; // search range 0- 127 px. Must be div by 16
     const int blockSize = 11; // range 3-11, window comp. per pixl. Large = smooth but less details. 
     const int channels = 3; //BGR
-    int penalty1 = 8 * channels * blockSize * blockSize; // formular from doc, penalty when neighbor disparity differs by 1
+    int penalty1 = 8 * channels * blockSize * blockSize; // formular from doc, penalty when neighbor disparity differs by 1, enforces smoothness
     int penalty2 = 32 * channels * blockSize * blockSize; // formular from doc, penalty when it differs by more then 1. This has to be larger then 2
     const int disp12MaxDiff = 1; // max allowed diff in the left-right disp check. to disable it set it to a non positive value
     const int preFilterCap = 1; // [AI-1] clipping of the pre filtered pixels. 
@@ -106,7 +108,9 @@ int main(const int argc, const char * const argv[])
     // StereoSGBM stores disps as 16 bit fixed-point [1] values (fake float, specific num of bits represent ints, rest fractionals) Leon Angerer
     // we need to convert them to floating-point pixel disps for the 3d reprojection
     cv::Mat disp32bit;
-    disp.convertTo(disp32bit, CV_32F, 1.0 / 16.0); 
+
+    // https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html#ga1bc1152bd57d63bc524204f21fde6e02
+    disp.convertTo(disp32bit, CV_32F, 1.0 / 16.0);  // 1 / 16 weil OpenCv mit 16 skaliert.
 
     cv::Mat points3D;
     cv::reprojectImageTo3D(disp32bit, points3D, disparityToDepth);  
