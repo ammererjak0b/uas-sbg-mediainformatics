@@ -2,7 +2,9 @@
 - AUTHOR: Jakob Ammerer
 - TASK: LBGE01a)
 - TODO:
-    Erweitere LBGE00 b): rote Rechtecke nur um Gesichter. cv::CascadeClassifier mit /usr/local/share/opencv4/haarcascades/haarcascade_frontalface_alt.xml (hartkodiert absolut). Alle Verzögerungen/Wartezeiten entfernen.
+    Erweitere LBGE00 b): rote Rechtecke nur um Gesichter. cv::CascadeClassifier mit
+    /usr/local/share/opencv4/haarcascades/haarcascade_frontalface_alt.xml (hartkodiert). 
+    Alle Verzögerungen/Wartezeiten entfernen.
 
 - AI USAGE: Claude Sonnet 5.5
   -[AI-0]: TODO Statement, Header creation 

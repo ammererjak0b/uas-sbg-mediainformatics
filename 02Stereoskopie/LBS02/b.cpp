@@ -85,14 +85,14 @@ int main(const int argc, const char * const argv[])
     cv::imshow("left rectified", leftRectified); // shown at the final waitKey
     cv::imshow("right rectified", rightRectified);
 
-    const int minDisp = 0; // standard is 0, only not 0 if rectification shifted images
+    const int minDisp = 0; // standard is 0
     const int numDisp = 64; // search range 0- 127 px. Must be div by 16
-    const int blockSize = 11; // range 3-11, window comp. per pixl. Large = smooth but less details. 
+    const int blockSize = 11; // range 3-11, window compare per pixel. Large = smooth but less details. 
     const int channels = 3; //BGR
     int penalty1 = 8 * channels * blockSize * blockSize; // formular from doc, penalty when neighbor disparity differs by 1
     int penalty2 = 32 * channels * blockSize * blockSize; // formular from doc, penalty when it differs by more then 1. This has to be larger then 2
     const int disp12MaxDiff = 1; // max allowed diff in the left-right disp check. to disable it set it to a non positive value
-    const int preFilterCap = 1; // [AI-1] clipping of the pre filtered pixels. 
+    const int preFilterCap = 1; // clipping of the pre filtered pixels. Begrenzt starke horizontale Helligkeitsänderungen für die Kostenberechnung
     const int uniquenessRatio = 15; // range 5-15, best match must beat the second best by x percent else its not valid
     const int speckleWindowSize = 75; // range 50-200, Regions smaller then this are treated as noise and removed. speckle is e.g noise
     const int speckleRange = 2; // according to doc, 1 or 2 is good enough. Disparity variation allowed inside a region (staubkörner auf bild)
